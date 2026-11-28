@@ -6,7 +6,7 @@ An Advent-style reading plan for December 1–25. Each day opens one door on the
 - Mark each day as read. Your progress is saved in your browser on that device.
 - Link to a specific day with `#day-N`, for example `index.html#day-12`.
 - Use the left and right arrow keys to move between days.
-- Works in light and dark mode and on phones.
+- Works in light and dark mode, on phones, and with a keyboard or screen reader. It is tested against WCAG 2.2 AA.
 
 ## Running locally
 
@@ -20,28 +20,48 @@ Then open <http://localhost:8000>.
 
 ## Project layout
 
-| Path | Contents |
-| --- | --- |
-| `index.html` | Page markup |
-| `css/style.css` | Styles and light/dark colour tokens |
-| `js/app.js` | Calendar, reading view and saved progress |
-| `data/readings.json` | The 25 daily readings |
+| Path                   | Contents                                        |
+| ---------------------- | ----------------------------------------------- |
+| `index.html`           | Page markup                                     |
+| `css/style.css`        | Styles and light/dark colour tokens             |
+| `js/app.js`            | Calendar, reading view and saved progress       |
+| `data/readings.json`   | The 25 daily readings                           |
+| `img/`                 | Favicon, app icons and the social preview image |
+| `manifest.webmanifest` | Lets phones add the page to the home screen     |
 
-There is no build step and there are no dependencies.
+The site itself has no build step and no runtime dependencies. npm is only used for the development tools below.
+
+## Checks
+
+Install the tools once with `npm install` and `npx playwright install chromium`. Then:
+
+| Command          | What it does                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format` | Formats everything with Prettier                                                                                                        |
+| `npm run lint`   | ESLint for JS, Stylelint for CSS, html-validate for HTML                                                                                |
+| `npm test`       | Playwright tests: behaviour, keyboard focus, layout at phone to desktop widths, and an axe-core WCAG 2.2 AA scan in light and dark mode |
+| `npm run check`  | All of the above, as CI runs them                                                                                                       |
+
+Run a single test by name with `npx playwright test -g "survives a reload"`. The tests start their own server on port 4173.
 
 ## Editing the readings
 
 Each entry in `data/readings.json` looks like this:
 
 ```json
-{"day": 1, "section": "The Prophecy", "ref": "Isaiah 7:14", "verses": [[14, "Therefore the Lord himself will give you a sign. ..."]]}
+{
+  "day": 1,
+  "section": "The Prophecy",
+  "ref": "Isaiah 7:14",
+  "verses": [[14, "Therefore the Lord himself will give you a sign. ..."]]
+}
 ```
 
-The file must list days 1–25 in order. The deploy workflow checks this and stops if it doesn't.
+The file must list days 1–25 in order, and every day needs a section, a reference and at least one verse. The tests check this.
 
 ## Deployment
 
-Every push to `master` deploys the site to GitHub Pages through `.github/workflows/pages.yml`. You can also run it by hand from the Actions tab. To set it up the first time, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**.
+Every push to `master` runs the checks and, if they pass, deploys the site to GitHub Pages through `.github/workflows/pages.yml`. Pull requests run the checks without deploying. You can also run it by hand from the Actions tab. To set it up the first time, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**.
 
 ## License
 

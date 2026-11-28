@@ -10,3 +10,8 @@ Thumbs.db
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Node and test output
+node_modules/
+test-results/
+playwright-report/

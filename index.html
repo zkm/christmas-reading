@@ -1,31 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas Bible Reading</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/app.js" defer></script>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <h1>Christmas <span>Bible Reading</span></h1>
-  <p class="sub">25 days, from the prophecy to the manger to the promise of His return. One door a day, December 1–25.</p>
-  <div class="bar"><i id="pbar"></i></div>
-  <div class="stat"><span id="ptext"></span><span id="ptoday"></span></div>
-  <div class="cal" id="cal" aria-label="Reading calendar"></div>
-  <div class="legend">
-    <span><b class="k-today"></b>Today</span>
-    <span><b class="k-read"></b>Read</span>
-    <span><b class="k-todo"></b>Not yet</span>
-  </div>
-</div></header>
-<main>
-  <div class="wrap read" id="read" aria-live="polite"></div>
-  <p class="wrap note">Scripture quotations are from the World English Bible (public domain). Your check marks are saved in this browser on this device. <button class="b small" id="reset">Reset progress</button></p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Christmas Bible Reading</title>
+    <meta
+      name="description"
+      content="A 25-day Advent Bible reading plan. Open one door a day from December 1 to 25, from the prophecy to the manger to the promise of His return."
+    />
+    <link rel="canonical" href="https://zkm.github.io/christmas-reading/" />
+    <meta name="theme-color" content="#163d2b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b2418" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Christmas Bible Reading" />
+    <meta property="og:title" content="Christmas Bible Reading" />
+    <meta
+      property="og:description"
+      content="25 days, from the prophecy to the manger to the promise of His return. One door a day, December 1–25."
+    />
+    <meta property="og:url" content="https://zkm.github.io/christmas-reading/" />
+    <meta property="og:image" content="https://zkm.github.io/christmas-reading/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="An Advent calendar of 25 numbered doors beside the title Christmas Bible Reading."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <h1>Christmas <span>Bible Reading</span></h1>
+        <p class="sub">
+          25 days, from the prophecy to the manger to the promise of His return. One door a day,
+          December 1–25.
+        </p>
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="stat"><span id="ptext"></span><span id="ptoday"></span></div>
+        <nav class="cal" id="cal" aria-label="Reading calendar"></nav>
+        <div class="legend">
+          <span><b class="k-today"></b>Today</span>
+          <span><b class="k-read"></b>Read</span>
+          <span><b class="k-todo"></b>Not yet</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="wrap read" id="read"></div>
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+      <p class="wrap note">
+        Scripture quotations are from the World English Bible (public domain). Your check marks are
+        saved in this browser on this device.
+        <button type="button" class="b small" id="reset">Reset progress</button>
+      </p>
+    </main>
+  </body>
 </html>

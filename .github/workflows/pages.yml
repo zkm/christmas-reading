@@ -17,16 +17,25 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: lts/*
-          cache: npm
-      - run: npm ci
+      # Newer Node releases no longer bundle Corepack, so install it explicitly.
+      # It then runs the Yarn version pinned in package.json's packageManager field.
+      - name: Enable Yarn
+        run: |
+          npm install --global corepack
+          corepack enable
+      - uses: actions/cache@v4
+        with:
+          path: .yarn/cache
+          key: yarn-${{ hashFiles('yarn.lock') }}
+      - run: yarn install --immutable
       - name: Format
-        run: npm run format:check
+        run: yarn format:check
       - name: Lint
-        run: npm run lint
+        run: yarn lint
       - name: Install test browser
-        run: npx playwright install --with-deps chromium
+        run: yarn playwright install --with-deps chromium
       - name: Test
-        run: npm test
+        run: yarn test
       - name: Upload test report
         if: failure()
         uses: actions/upload-artifact@v4

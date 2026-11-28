@@ -1,4 +1,5 @@
-package-lock.json
+yarn.lock
+.yarn/
 img/
 test-results/
 playwright-report/

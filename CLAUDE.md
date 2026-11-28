@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A static Advent-style Bible reading page: 25 "doors" for December 1–25. Each door opens one Scripture passage, and readers can mark it as read. The site has no build step and no runtime dependencies. npm is only for dev tooling. Google Fonts (Playfair Display, Lora) is the only external resource.
+A static Advent-style Bible reading page: 25 "doors" for December 1–25. Each door opens one Scripture passage, and readers can mark it as read. The site has no build step and no runtime dependencies. Yarn 4 (pinned via `packageManager`, `node-modules` linker in `.yarnrc.yml`) is only for dev tooling. Use Yarn, not npm: there is no `package-lock.json`. Google Fonts (Playfair Display, Lora) is the only external resource.
 
 - `index.html`: markup and meta/Open Graph tags
 - `css/style.css`: all styles
@@ -14,10 +14,10 @@ A static Advent-style Bible reading page: 25 "doors" for December 1–25. Each d
 
 ## Commands
 
-- `npm run serve` (or `python3 -m http.server`), then open `http://localhost:8000/#day-5`. Opening the file from disk (`file://`) breaks the `fetch`, and the page shows an error message instead of the readings.
-- `npm run check` runs everything CI runs: `format:check`, `lint` (ESLint + Stylelint + html-validate) and `test` (Playwright).
-- `npm run format` runs Prettier on the repo. Stylelint's `--fix` can also clear most CSS lint errors.
-- `npx playwright test -g "<name>"` runs a single test. The tests start their own `python3 -m http.server` on port 4173. First-time setup needs `npx playwright install chromium`.
+- `yarn serve` (or `python3 -m http.server`), then open `http://localhost:8000/#day-5`. Opening the file from disk (`file://`) breaks the `fetch`, and the page shows an error message instead of the readings.
+- `yarn check` runs everything CI runs: `format:check`, `lint` (ESLint + Stylelint + html-validate) and `test` (Playwright).
+- `yarn format` runs Prettier on the repo. Stylelint's `--fix` can also clear most CSS lint errors.
+- `yarn playwright test -g "<name>"` runs a single test. The tests start their own `python3 -m http.server` on port 4173. First-time setup needs `yarn playwright install chromium`.
 
 html-validate's `doctype-style` and `void-style` rules are off because they conflict with Prettier's output.
 
@@ -35,3 +35,5 @@ html-validate's `doctype-style` and `void-style` rules are off because they conf
 - **Progress** is stored in `localStorage` under `KEY = 'xmas-reading-2026'`, as an array of day numbers. All storage access is wrapped in try/catch. If you change the key for a new year, everyone's saved check marks are lost.
 - **Layout:** the page is a single stacked column. At `width >= 1000px`, `body` becomes a two-column grid with the header and calendar sticky on the left and the reading on the right.
 - **Theming:** colour tokens on `:root` use `light-dark()`. `--red` is for text and is lighter in dark mode so it meets 4.5:1. `--red-fill` is for backgrounds with white text on top. Don't merge them: a single red can't pass both. The design brief (voice, palette, layout) is the comment at the top of `style.css`.
+
+Yarn's age gate refuses package versions published too recently ("quarantined"). If an install fails with YN0016, keep the gate and loosen or lower the version range instead of turning it off.

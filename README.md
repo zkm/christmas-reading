@@ -29,20 +29,20 @@ Then open <http://localhost:8000>.
 | `img/`                 | Favicon, app icons and the social preview image |
 | `manifest.webmanifest` | Lets phones add the page to the home screen     |
 
-The site itself has no build step and no runtime dependencies. npm is only used for the development tools below.
+The site itself has no build step and no runtime dependencies. Yarn (4, pinned in `package.json`) is only used for the development tools below.
 
 ## Checks
 
-Install the tools once with `npm install` and `npx playwright install chromium`. Then:
+Install the tools once with `yarn install` and `yarn playwright install chromium`. Then:
 
-| Command          | What it does                                                                                                                            |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run format` | Formats everything with Prettier                                                                                                        |
-| `npm run lint`   | ESLint for JS, Stylelint for CSS, html-validate for HTML                                                                                |
-| `npm test`       | Playwright tests: behaviour, keyboard focus, layout at phone to desktop widths, and an axe-core WCAG 2.2 AA scan in light and dark mode |
-| `npm run check`  | All of the above, as CI runs them                                                                                                       |
+| Command       | What it does                                                                                                                            |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn format` | Formats everything with Prettier                                                                                                        |
+| `yarn lint`   | ESLint for JS, Stylelint for CSS, html-validate for HTML                                                                                |
+| `yarn test`   | Playwright tests: behaviour, keyboard focus, layout at phone to desktop widths, and an axe-core WCAG 2.2 AA scan in light and dark mode |
+| `yarn check`  | All of the above, as CI runs them                                                                                                       |
 
-Run a single test by name with `npx playwright test -g "survives a reload"`. The tests start their own server on port 4173.
+Run a single test by name with `yarn playwright test -g "survives a reload"`. The tests start their own server on port 4173.
 
 ## Editing the readings
 

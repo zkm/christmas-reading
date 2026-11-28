@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: lts/*
+          # v5 auto-caches based on packageManager, which runs before Corepack
+          # is enabled and finds the runner's Yarn 1. Yarn is cached below instead.
+          package-manager-cache: false
       # Newer Node releases no longer bundle Corepack, so install it explicitly.
       # It then runs the Yarn version pinned in package.json's packageManager field.
       - name: Enable Yarn

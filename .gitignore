@@ -1,0 +1,12 @@
+# Deploy build output (made by the Pages workflow)
+_site/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code settings
+.claude/settings.local.json

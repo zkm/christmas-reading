@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Bible Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Christmas <span>Bible Reading</span></h1>
+  <p class="sub">25 days, from the prophecy to the manger to the promise of His return. One door a day, December 1–25.</p>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="stat"><span id="ptext"></span><span id="ptoday"></span></div>
+  <div class="cal" id="cal" aria-label="Reading calendar"></div>
+  <div class="legend">
+    <span><b class="k-today"></b>Today</span>
+    <span><b class="k-read"></b>Read</span>
+    <span><b class="k-todo"></b>Not yet</span>
+  </div>
+</div></header>
+<main>
+  <div class="wrap read" id="read" aria-live="polite"></div>
+  <p class="wrap note">Scripture quotations are from the World English Bible (public domain). Your check marks are saved in this browser on this device. <button class="b small" id="reset">Reset progress</button></p>
+</main>
+</body>
+</html>
